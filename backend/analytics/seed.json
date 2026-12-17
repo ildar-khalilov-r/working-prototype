@@ -1,0 +1,24 @@
+{
+  "receipts": [
+    {"date": "2026-12-01", "product": "Product A", "quantity": 1, "unit_cost_kop": 80000},
+    {"date": "2026-12-03", "product": "Product A", "quantity": 3, "unit_cost_kop": 100000},
+    {"date": "2026-12-04", "product": "Product B", "quantity": 5, "unit_cost_kop": 60000}
+  ],
+  "sales": [
+    {
+      "date": "2026-12-05", "marketplace": "Ozon", "product": "Product A",
+      "quantity": 2, "unit_price_kop": 150000,
+      "commission_kop": 30000, "logistics_kop": 10000, "advertising_kop": 15000
+    },
+    {
+      "date": "2026-12-06", "marketplace": "WB", "product": "Product A",
+      "quantity": 1, "unit_price_kop": 150000,
+      "commission_kop": 15000, "logistics_kop": 5000, "advertising_kop": 10000
+    },
+    {
+      "date": "2026-12-07", "marketplace": "Ozon", "product": "Product B",
+      "quantity": 2, "unit_price_kop": 120000,
+      "commission_kop": 24000, "logistics_kop": 12000, "advertising_kop": 8000
+    }
+  ]
+}
