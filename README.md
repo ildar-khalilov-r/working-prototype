@@ -7,11 +7,36 @@ Select a figure to trace it to individual sales or see how much each receipt add
 
 ## Run locally on Windows, macOS or Linux
 
-Install Python 3.12+, uv, Node.js 24 and npm. Open two terminals in the project root
-(the folder containing `backend` and `frontend`). The commands work in Windows Command Prompt
-and in a macOS or Linux shell.
+Install **Python 3.12+** with `venv` and `pip`, plus **Node.js 24** and **npm**.
+`uv` is optional. Open two terminals in the project root, the folder containing
+`backend` and `frontend`.
 
-**Terminal 1 · Django API**
+### Terminal 1 · Django API
+
+Choose **one** of the following options. The first two use the virtual environment's
+Python directly, so you can skip activation.
+
+**Windows · PowerShell or Command Prompt**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install Django==5.2.20 djangorestframework==3.18.3 drf-spectacular==0.30.0
+.\.venv\Scripts\python.exe backend\manage.py migrate
+.\.venv\Scripts\python.exe backend\manage.py seed
+.\.venv\Scripts\python.exe backend\manage.py runserver 127.0.0.1:8000
+```
+
+**macOS or Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install Django==5.2.20 djangorestframework==3.18.3 drf-spectacular==0.30.0
+.venv/bin/python backend/manage.py migrate
+.venv/bin/python backend/manage.py seed
+.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
+```
+
+**With uv · all platforms**
 
 ```sh
 uv run --directory backend python manage.py migrate
@@ -19,10 +44,13 @@ uv run --directory backend python manage.py seed
 uv run --directory backend python manage.py runserver 127.0.0.1:8000
 ```
 
-`seed` loads the [sample data](backend/analytics/seed.json) into an empty database.
-If products or marketplaces already exist in `backend/db.sqlite3`, it leaves them intact.
+`migrate` automatically creates the SQLite file `backend/db.sqlite3` and its tables on
+first run. You don't need a separate database server. `seed` loads the
+[sample data](backend/analytics/seed.json) and skips the import if products or
+marketplaces already exist. To start the API again after setup, repeat just the
+`runserver` command for your option.
 
-**Terminal 2 · React dashboard**
+### Terminal 2 · React dashboard
 
 ```sh
 npm --prefix frontend ci
@@ -77,11 +105,14 @@ The dashboard ignores outdated responses. Other tabs on the same origin refresh 
 ### Restore the sample
 
 **Resetting deletes all local sales, receipts, products and marketplaces, including your
-entries.** To replace them with the sample, run this in another terminal at the project root.
+entries.** To replace them with the sample, run the command for your setup in another
+terminal at the project root.
 
-```sh
-uv run --directory backend python manage.py seed --reset
-```
+| Setup | Reset command |
+|---|---|
+| Windows with pip | `.\.venv\Scripts\python.exe backend\manage.py seed --reset` |
+| macOS or Linux with pip | `.venv/bin/python backend/manage.py seed --reset` |
+| With uv | `uv run --directory backend python manage.py seed --reset` |
 
 Reopen [the dashboard](http://127.0.0.1:5173/) to clear the date filter and any open
 panel. The reset assigns new IDs, so old panel links may no longer work.
@@ -110,9 +141,11 @@ panel. The reset assigns new IDs, so old panel links may no longer work.
 Run the [automated tests](backend/analytics/tests.py) from the project root to check report
 totals, FIFO, estimates and rollback.
 
-```sh
-uv run --directory backend python manage.py test
-```
+| Setup | Test command |
+|---|---|
+| Windows with pip | `.\.venv\Scripts\python.exe backend\manage.py test analytics` |
+| macOS or Linux with pip | `.venv/bin/python backend/manage.py test analytics` |
+| With uv | `uv run --directory backend python manage.py test` |
 
 This local prototype has no login or live marketplace connection. It excludes taxes, overhead
 and returns. It supports adding records only. CSV export, dark mode and automated browser

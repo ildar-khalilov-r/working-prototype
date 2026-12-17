@@ -8,11 +8,36 @@
 
 ## Запуск на Windows, macOS и Linux
 
-Установите Python 3.12+, uv, Node.js 24 и npm. Откройте два терминала в корне проекта,
-где находятся папки `backend` и `frontend`. Команды подходят для командной строки Windows
-и терминала macOS или Linux.
+Установите **Python 3.12+** с модулями `venv` и `pip`, а также **Node.js 24** и **npm**.
+Устанавливать `uv` необязательно. Откройте два терминала в корне проекта,
+где находятся папки `backend` и `frontend`.
 
-**Терминал 1 · API на Django**
+### Терминал 1 · API на Django
+
+Выберите **один** из трёх вариантов. В первых двух команды вызывают Python из
+виртуального окружения напрямую, поэтому активировать окружение не нужно.
+
+**Windows · PowerShell или командная строка**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install Django==5.2.20 djangorestframework==3.18.3 drf-spectacular==0.30.0
+.\.venv\Scripts\python.exe backend\manage.py migrate
+.\.venv\Scripts\python.exe backend\manage.py seed
+.\.venv\Scripts\python.exe backend\manage.py runserver 127.0.0.1:8000
+```
+
+**macOS или Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install Django==5.2.20 djangorestframework==3.18.3 drf-spectacular==0.30.0
+.venv/bin/python backend/manage.py migrate
+.venv/bin/python backend/manage.py seed
+.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
+```
+
+**С uv · все платформы**
 
 ```sh
 uv run --directory backend python manage.py migrate
@@ -20,10 +45,13 @@ uv run --directory backend python manage.py seed
 uv run --directory backend python manage.py runserver 127.0.0.1:8000
 ```
 
-Команда `seed` загружает [тестовые данные](backend/analytics/seed.json) в пустую базу.
-Если в `backend/db.sqlite3` уже есть товары или маркетплейсы, команда ничего не меняет.
+При первом запуске команда `migrate` автоматически создаёт файл базы SQLite
+`backend/db.sqlite3` и таблицы. Отдельный сервер базы данных не нужен.
+Команда `seed` загружает [тестовые данные](backend/analytics/seed.json).
+Если в базе уже есть товары или маркетплейсы, команда пропускает загрузку.
+Для повторного запуска API достаточно выполнить команду `runserver` из выбранного варианта.
 
-**Терминал 2 · Интерфейс на React**
+### Терминал 2 · Интерфейс на React
 
 ```sh
 npm --prefix frontend ci
@@ -82,12 +110,14 @@ Vite направляет запросы к API на порт 8000, где ра�
 ### Как восстановить тестовые данные
 
 **Команда удалит из локальной базы все продажи, поставки, товары и маркетплейсы,
-включая ваши записи.** Чтобы заменить их тестовыми данными, выполните команду в отдельном
-терминале из корня проекта.
+включая ваши записи.** Чтобы заменить их тестовыми данными, откройте отдельный терминал
+в корне проекта и выполните команду для своего варианта установки.
 
-```sh
-uv run --directory backend python manage.py seed --reset
-```
+| Вариант установки | Команда восстановления |
+|---|---|
+| Windows с pip | `.\.venv\Scripts\python.exe backend\manage.py seed --reset` |
+| macOS или Linux с pip | `.venv/bin/python backend/manage.py seed --reset` |
+| С uv | `uv run --directory backend python manage.py seed --reset` |
 
 Снова откройте [главную страницу](http://127.0.0.1:5173/), чтобы сбросить фильтр дат
 и закрыть панель. При восстановлении данных меняются идентификаторы, поэтому прежние
@@ -121,9 +151,11 @@ uv run --directory backend python manage.py seed --reset
 Из корня проекта запустите [автоматические тесты](backend/analytics/tests.py).
 Они проверяют итоги отчётов, FIFO, расчёт расходов и откат транзакций.
 
-```sh
-uv run --directory backend python manage.py test
-```
+| Вариант установки | Команда запуска тестов |
+|---|---|
+| Windows с pip | `.\.venv\Scripts\python.exe backend\manage.py test analytics` |
+| macOS или Linux с pip | `.venv/bin/python backend/manage.py test analytics` |
+| С uv | `uv run --directory backend python manage.py test` |
 
 Прототип работает локально без авторизации и подключения к маркетплейсам. Налоги,
 накладные расходы и возвраты не учитываются. Записи можно только добавлять.
