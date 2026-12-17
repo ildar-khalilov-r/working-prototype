@@ -1,0 +1,44 @@
+.analytics-detail { overflow-wrap: anywhere }
+.analytics-detail button { padding: 0; min-height: 36px; text-align: inherit }
+.analytics-detail button:hover { text-decoration: underline; text-underline-offset: 3px }
+.rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--pad) }
+.rankings h3 { font-weight: 600; font-size: .92rem; color: var(--muted); margin: 20px 0 6px }
+.rankings button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 7px; padding-block: 9px }
+.rankings strong { text-align: right; font-weight: 600 }
+.rank-track { grid-column: 1 / -1; height: 9px; background: #f3f6f5; position: relative; border-radius: 3px }
+.rank-track i { position: absolute; width: 1px; background: #c9d4d3; inset-block: -3px }
+.rank-track span { position: absolute; height: 100%; border-radius: 3px; background: currentColor }
+.expense-bar { color: #cd7751 }
+
+.table-groups { display: flex; flex-wrap: wrap; gap: 5px; margin: 25px 0 14px }
+.table-groups button { color: var(--muted); font-weight: 600; font-size: .9rem; padding: 6px 12px; border-radius: 7px }
+.table-groups [aria-pressed=true] { color: var(--green); background: #e4f3ec }
+.financial-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: right }
+.financial-table th:first-child { text-align: left; width: 24% }
+.financial-table thead th, .stock-headers { color: var(--muted); font-weight: 500; font-size: .88rem; padding-bottom: 10px }
+.financial-table tbody tr, .stock-item { border-top: 1px solid var(--line) }
+.financial-table td, .financial-table tbody th { padding-block: 7px }
+.financial-table tbody th, .financial-table td:nth-child(5) { font-weight: 650 }
+.stock-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; align-items: center; gap: 8px; text-align: right }
+.stock-grid > :first-child { text-align: left }
+.stock-item .stock-grid { padding-block: 9px }
+.stock-grid [aria-expanded] { font-weight: 650; display: flex; align-items: center; gap: 12px }
+.stock-grid [aria-expanded]::before { content: ""; width: 7px; height: 7px; border: solid var(--green); border-width: 2px 2px 0 0; transform: rotate(45deg); flex: none }
+.stock-grid [aria-expanded=true]::before { transform: rotate(135deg) }
+.stock-layer { font-size: .9rem; background: #f5f7f6; border-radius: 6px; margin-bottom: 8px }
+.stock-layer > div { color: var(--muted); padding-left: 16px }
+.stock-layer button { color: var(--ink) }
+
+@media (max-width: 840px) {
+  .financial-table, .financial-table tbody { display: block }
+  .financial-table thead { display: none }
+  .financial-table tbody tr { display: grid; padding: 8px 0 }
+  .financial-table th:first-child { width: auto }
+  .financial-table td { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 }
+  .financial-table td::before { content: attr(data-label); color: var(--muted); text-align: left; font-size: .9rem }
+}
+@media (max-width: 580px) {
+  .rankings { gap: 0 }
+  .stock-grid { grid-template-columns: 1.65fr 1fr 1.1fr; font-size: .85rem }
+  .stock-layer > div { padding-left: 5px }
+}

@@ -1,0 +1,80 @@
+.ledger {
+  margin-top: 16px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+.ledger :is(th, td) { text-align: right; padding: 10px 6px }
+.ledger :is(th, td):nth-child(-n+2) { text-align: left }
+.ledger th { font-size: .84rem; color: var(--muted); font-weight: 500 }
+.ledger tr { border-bottom: 1px solid var(--line) }
+.ledger button, .trace-panel button {
+  background: #e6f4ee;
+  color: var(--green);
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+}
+.ledger button:hover, .trace-panel button:hover { background: #cdeada }
+.ledger button::after, .trace-panel summary::before {
+  content: "";
+  display: inline-block;
+  margin: 0 5px 3px 8px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.ledger button[aria-expanded=true]::after, .trace-panel details[open] summary::before { transform: rotate(225deg) }
+.calculation { padding: 14px; border-radius: 10px; background: #f5f7f6; font-size: .9rem; text-align: left }
+.calculation > div { display: flex; flex-wrap: wrap; gap: 5px 16px; justify-content: space-between; padding-block: 4px }
+.calculation dt { color: var(--muted) }
+.calculation dd { font-weight: 500 }
+.calculation > div:nth-last-child(2) { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px }
+
+body:has(.trace-panel[open]) { overflow: hidden }
+.trace-panel {
+  margin: 0 0 0 auto;
+  width: min(540px, 100%);
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.trace-panel::backdrop { background: #0e282c66 }
+.trace-panel > div { min-height: 100%; padding: 0 var(--pad) var(--pad) }
+.trace-panel header { background: white; position: sticky; top: 0; z-index: 1; padding-block: 18px }
+.trace-panel h2 { flex: 1 }
+.trace-total, .trace-panel summary { display: flex; gap: 10px; align-items: center }
+.trace-total {
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 16px;
+  background: #104c40;
+  border-radius: 12px;
+  color: white;
+}
+.trace-total strong { font-size: 1.4rem }
+.trace-panel details, .trace-layer { border-bottom: 1px solid var(--line) }
+.trace-panel summary { cursor: pointer; list-style: none }
+.trace-panel summary:hover { color: var(--green) }
+.trace-panel summary:focus-visible { outline: 3px solid #2893db }
+.trace-panel summary, .trace-layer { padding-block: 16px; scroll-margin-top: 110px }
+.trace-panel summary span { flex: 1 }
+.trace-panel small { display: block; color: var(--muted); margin-block: 3px }
+.trace-panel .calculation { margin-bottom: 16px }
+
+@media (max-width: 860px) {
+  .ledger, .ledger tbody { display: block }
+  .ledger thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .ledger tr { display: grid; padding: 12px 0 }
+  .ledger td { display: block; padding: 4px 0 }
+  .ledger tr td[data-label] { display: flex; text-align: right; justify-content: space-between; gap: 10px }
+  .ledger td[data-label]::before { content: attr(data-label); text-align: left; color: var(--muted) }
+}

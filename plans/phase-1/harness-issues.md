@@ -1,0 +1,12 @@
+- 2026-12-17: The plan's dataviz skill was absent locally. Used the public skill for guidance without installing packages.
+- 2026-12-17: Earnings W3. npm rejected TypeScript 6 against the openapi-typescript peer range. The project uses TypeScript 5.9 without overriding the check.
+- 2026-12-17: Earnings verification. uv copied dependencies when linking was unavailable.
+- 2026-12-17: Earnings verification. Automatic approval review denied recursive cleanup of `D:\Temp\phase-1-90aa16d7\earnings-first-run` and the disposable copy remains.
+- 2026-12-17: Earnings close-out. The Windows smoke check needed an absolute Python path for the installed browser tooling.
+- 2026-12-17: Tracing W2–W3. The Windows smoke check needed Python UTF-8 output for ₽ and a retry selector that accounted for the button disappearing.
+- 2026-12-17: Tracing close-out. A nonstandard line-ending override flagged CRLF in the unchanged migration. Standard `git diff --check` passed.
+- 2026-12-17: Records W1. Concurrent Ruff checks warned about cache access. Both passed without warnings when rerun separately.
+- 2026-12-17: Records W2. Strict Mode consumed the first catalog fault. The browser check was adjusted to exercise retry reliably.
+- 2026-12-17: Records W2. Corrected the expected commission after a custom sale changed the history used by the estimate.
+- 2026-12-17: Handover walkthrough. The built-in browser host was unavailable. The installed Playwright Chromium browser ran all planned checks.
+- 2026-12-17: Handover walkthrough. Shared tabs required an explicit browser context. With that context, both tabs refreshed.

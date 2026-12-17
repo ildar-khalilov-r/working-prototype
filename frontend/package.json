@@ -1,0 +1,24 @@
+{
+  "name": "marketplace-analytics",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "types": "uv run --directory ../backend python manage.py spectacular --validate --fail-on-warn --file ../frontend/node_modules/.schema.yml && openapi-typescript node_modules/.schema.yml -o src/api/schema.d.ts"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "openapi-typescript": "^7.10.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0"
+  }
+}
